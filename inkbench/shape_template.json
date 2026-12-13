@@ -1,0 +1,2599 @@
+{
+ "source": "bench/results/units_real/vol/units/8192x1/units.json (RTX PRO 6000, vrai pas, 2026-12-08)",
+ "seq": 8192,
+ "batch": 1,
+ "sites": [
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 2, 2304):bfloat16|2:(1, 8192, 4, 2304):float32|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "moe_layer",
+   "role": "layers.*.mlp",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_expert_compute",
+   "role": "layers.*.mlp",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_experts_swiglu",
+   "role": "layers.*.mlp",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16|1:(128,):int32|2:(65536,):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 3, 2304):bfloat16|2:(1, 8192, 4, 2304):float32|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 8,
+    "fwd_grad": 0,
+    "recompute": 8,
+    "bwd": 8
+   }
+  },
+  {
+   "unit": "self_attn",
+   "role": "layers.*.self_attn",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "attention_mask:None|cache:None|conv_mask:None|hidden_states:(1, 8192, 2304):bfloat16|key_hidden_states:(1, 8192, 2304):bfloat16|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64|value_hidden_states:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(65536, 1152):bfloat16|1:(65536, 1152):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "attn_core_local",
+   "role": "layers.*.self_attn.core",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "1:(1, 24, 8192, 128):bfloat16|2:(1, 8, 8192, 128):bfloat16|3:(1, 8, 8192, 128):bfloat16|4:None|output_attentions:None|output_hidden_states:None|position_bias:(1, 24, 8192, 1024):bfloat16|position_ids:(1, 8192):int64|sinks:(1, 24, 8192, 1):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 2, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 5,
+    "fwd_grad": 0,
+    "recompute": 5,
+    "bwd": 5
+   }
+  },
+  {
+   "unit": "moe_layer",
+   "role": "layers.*.mlp",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 4, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "moe_expert_compute",
+   "role": "layers.*.mlp",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 3, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "moe_experts_swiglu",
+   "role": "layers.*.mlp",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16|1:(128,):int32|2:(65536,):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "self_attn",
+   "role": "layers.*.self_attn",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "attention_mask:None|cache:None|conv_mask:None|hidden_states:(1, 8192, 2304):bfloat16|key_hidden_states:(1, 8192, 2304):bfloat16|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64|value_hidden_states:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 1, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 3, 2304):bfloat16|2:(1, 8192, 4, 2304):float32|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 2, 2304):bfloat16|2:(1, 8192, 4, 2304):float32|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "self_attn",
+   "role": "layers.*.self_attn",
+   "lk": "SlidingDecoderLayer",
+   "sig": "attention_mask:None|cache:None|conv_mask:None|hidden_states:(1, 8192, 2304):bfloat16|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "moe_layer",
+   "role": "layers.*.mlp",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "attn_core_full",
+   "role": "layers.*.self_attn.core",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "1:(1, 24, 8192, 128):bfloat16|2:(1, 8, 8192, 128):bfloat16|3:(1, 8, 8192, 128):bfloat16|4:None|output_attentions:None|output_hidden_states:None|position_bias:(1, 24, 8192, 1024):bfloat16|position_ids:(1, 8192):int64|sinks:(1, 24, 8192, 1):bfloat16|sliding_window:None",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "moe_expert_compute",
+   "role": "layers.*.mlp",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 1, 2304):bfloat16|2:(1, 8192, 4, 2304):float32|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "moe_experts_swiglu",
+   "role": "layers.*.mlp",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16|1:(128,):int32|2:(65536,):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(65536, 1152):bfloat16|1:(65536, 1152):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 15,
+    "fwd_grad": 0,
+    "recompute": 15,
+    "bwd": 15
+   }
+  },
+  {
+   "unit": "attn_core_local",
+   "role": "layers.*.self_attn.core",
+   "lk": "SlidingDecoderLayer",
+   "sig": "1:(1, 24, 8192, 128):bfloat16|2:(1, 8, 8192, 128):bfloat16|3:(1, 8, 8192, 128):bfloat16|4:None|output_attentions:None|output_hidden_states:None|position_bias:(1, 24, 8192, 1024):bfloat16|position_ids:(1, 8192):int64|sinks:(1, 24, 8192, 1):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "proj_o",
+   "role": "layers.*.self_attn.o_proj",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.k_message_gate",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 20,
+    "fwd_grad": 0,
+    "recompute": 20,
+    "bwd": 20
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.mlp_message_gate",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 20,
+    "fwd_grad": 0,
+    "recompute": 20,
+    "bwd": 20
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.q_message_gate",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 20,
+    "fwd_grad": 0,
+    "recompute": 20,
+    "bwd": 20
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.v_message_gate",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 20,
+    "fwd_grad": 0,
+    "recompute": 20,
+    "bwd": 20
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 12,
+    "fwd_grad": 0,
+    "recompute": 12,
+    "bwd": 12
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 4, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 15,
+    "fwd_grad": 0,
+    "recompute": 15,
+    "bwd": 15
+   }
+  },
+  {
+   "unit": "message_read",
+   "role": "message_input",
+   "lk": "",
+   "sig": "0:(1, 8192, 1, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 24,
+    "recompute": 0,
+    "bwd": 24
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 3, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 15,
+    "fwd_grad": 0,
+    "recompute": 15,
+    "bwd": 15
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 2, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_q",
+   "role": "layers.*.self_attn.q_proj",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "self_attn",
+   "role": "layers.*.self_attn",
+   "lk": "FullDecoderLayer",
+   "sig": "attention_mask:None|cache:None|conv_mask:None|hidden_states:(1, 8192, 2304):bfloat16|key_hidden_states:(1, 8192, 2304):bfloat16|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64|value_hidden_states:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(65536, 1152):bfloat16|1:(65536, 1152):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 1, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):float32",
+   "calls": {
+    "fwd_nograd": 15,
+    "fwd_grad": 0,
+    "recompute": 15,
+    "bwd": 15
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 3, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 1, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "moe_layer",
+   "role": "layers.*.mlp",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_expert_compute",
+   "role": "layers.*.mlp",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "attn_core_full",
+   "role": "layers.*.self_attn.core",
+   "lk": "FullDecoderLayer",
+   "sig": "1:(1, 24, 8192, 128):bfloat16|2:(1, 8, 8192, 128):bfloat16|3:(1, 8, 8192, 128):bfloat16|4:None|output_attentions:None|output_hidden_states:None|position_bias:(1, 24, 8192, 1024):bfloat16|position_ids:(1, 8192):int64|sinks:(1, 24, 8192, 1):bfloat16|sliding_window:None",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):float32",
+   "calls": {
+    "fwd_nograd": 12,
+    "fwd_grad": 0,
+    "recompute": 12,
+    "bwd": 12
+   }
+  },
+  {
+   "unit": "proj_rel",
+   "role": "layers.*.self_attn.relative_position_bias",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(8192, 8192):int64|2:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "layer",
+   "role": "layers.*",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192, 0, 2304):bfloat16|attention_mask:None|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64|relative_distance:(8192, 8192):int64",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "moe_experts_swiglu",
+   "role": "layers.*.mlp",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16|1:(128,):int32|2:(65536,):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):float32",
+   "calls": {
+    "fwd_nograd": 15,
+    "fwd_grad": 0,
+    "recompute": 15,
+    "bwd": 15
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):float32",
+   "calls": {
+    "fwd_nograd": 15,
+    "fwd_grad": 0,
+    "recompute": 15,
+    "bwd": 15
+   }
+  },
+  {
+   "unit": "head_softcap",
+   "role": "logit_softcap",
+   "lk": "",
+   "sig": "0:(1, 8192, 200058):float32",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "proj_k",
+   "role": "layers.*.self_attn.k_proj",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 5,
+    "fwd_grad": 0,
+    "recompute": 5,
+    "bwd": 5
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "message_input.norm",
+   "lk": "",
+   "sig": "0:(1, 8192, 2, 2304):float32",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 24,
+    "recompute": 0,
+    "bwd": 24
+   }
+  },
+  {
+   "unit": "moe_unpermute",
+   "role": "layers.*.mlp",
+   "lk": "",
+   "sig": "0:(65536, 2304):bfloat16|1:(65536,):bfloat16|2:(65536,):int64|3:(8192, 8):int64",
+   "calls": {
+    "fwd_nograd": 48,
+    "fwd_grad": 0,
+    "recompute": 48,
+    "bwd": 48
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "lm_head",
+   "role": "lm_head",
+   "lk": "",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.q_message_gate.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 40,
+    "fwd_grad": 0,
+    "recompute": 40,
+    "bwd": 40
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.k_message_gate.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 40,
+    "fwd_grad": 0,
+    "recompute": 40,
+    "bwd": 40
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.v_message_gate.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 40,
+    "fwd_grad": 0,
+    "recompute": 40,
+    "bwd": 40
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_message_gate.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 40,
+    "fwd_grad": 0,
+    "recompute": 40,
+    "bwd": 40
+   }
+  },
+  {
+   "unit": "proj_o",
+   "role": "layers.*.self_attn.o_proj",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "proj_lora_q",
+   "role": "layers.*.self_attn.q_proj.linear",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "proj_lora_o",
+   "role": "layers.*.self_attn.o_proj.linear",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "proj_v",
+   "role": "layers.*.self_attn.v_proj",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(65536, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "moe_swiglu_softcap",
+   "role": "layers.*.mlp",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(65536, 1152):bfloat16|1:(65536, 1152):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "proj_q",
+   "role": "layers.*.self_attn.q_proj",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 5, 2304):float32",
+   "calls": {
+    "fwd_nograd": 5,
+    "fwd_grad": 0,
+    "recompute": 5,
+    "bwd": 5
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_attention_convolution",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_mlp_convolution",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_sort_permute",
+   "role": "layers.*.mlp",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 5, 2304):float32",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "o_gate_proj",
+   "role": "layers.*.self_attn.o_proj.gate_proj",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "proj_q",
+   "role": "layers.*.self_attn.q_proj",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_v",
+   "role": "layers.*.self_attn.v_proj",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_k",
+   "role": "layers.*.self_attn.k_proj",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 1, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 5,
+    "fwd_grad": 0,
+    "recompute": 5,
+    "bwd": 5
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.input_layernorm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 70,
+    "fwd_grad": 0,
+    "recompute": 70,
+    "bwd": 70
+   }
+  },
+  {
+   "unit": "proj_o",
+   "role": "layers.*.self_attn.o_proj",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.v_message_gate",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.mlp_message_gate",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.k_message_gate",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "message_gate",
+   "role": "layers.*.q_message_gate",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "loss_ce",
+   "role": "loss_function",
+   "lk": "",
+   "sig": "labels:(1, 8192):int64|logits:(1, 8192, 200058):float32|output_attentions:None|output_hidden_states:None",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 1, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "dyn_kv_conv",
+   "role": "layers.*.self_attn.v_proj.sconv",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "dyn_kv_conv",
+   "role": "layers.*.self_attn.k_proj.sconv",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_rel",
+   "role": "layers.*.self_attn.relative_position_bias",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(8192, 8192):int64|2:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "moe_router",
+   "role": "layers.*.mlp",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):float32",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):float32",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 1, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "proj_lora_k",
+   "role": "layers.*.self_attn.k_proj.linear",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "proj_lora_v",
+   "role": "layers.*.self_attn.v_proj.linear",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):float32",
+   "calls": {
+    "fwd_nograd": 5,
+    "fwd_grad": 0,
+    "recompute": 5,
+    "bwd": 5
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "proj_lora_q",
+   "role": "layers.*.self_attn.q_proj.linear",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.self_attn.v_proj.sconv",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.self_attn.k_proj.sconv",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "proj_lora_o",
+   "role": "layers.*.self_attn.o_proj.linear",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "proj_rel",
+   "role": "layers.*.self_attn.relative_position_bias",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(8192, 8192):int64|2:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_v",
+   "role": "layers.*.self_attn.v_proj",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):float32",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):float32",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.self_attn.v_proj.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "proj_k",
+   "role": "layers.*.self_attn.k_proj",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "proj_lora_rel",
+   "role": "layers.*.self_attn.relative_position_bias.linear",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.k_proj.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_attention_convolution",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_mlp_convolution",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):float32",
+   "calls": {
+    "fwd_nograd": 4,
+    "fwd_grad": 0,
+    "recompute": 4,
+    "bwd": 4
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.post_attention_layernorm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 3, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "final_input",
+   "lk": "",
+   "sig": "0:(1, 8192, 4, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_sort_permute",
+   "role": "layers.*.mlp",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "o_gate_proj",
+   "role": "layers.*.self_attn.o_proj.gate_proj",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "proj_q",
+   "role": "layers.*.self_attn.q_proj",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.k_message_gate.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 8,
+    "fwd_grad": 0,
+    "recompute": 8,
+    "bwd": 8
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.q_message_gate.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 8,
+    "fwd_grad": 0,
+    "recompute": 8,
+    "bwd": 8
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_message_gate.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 8,
+    "fwd_grad": 0,
+    "recompute": 8,
+    "bwd": 8
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.v_message_gate.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 8,
+    "fwd_grad": 0,
+    "recompute": 8,
+    "bwd": 8
+   }
+  },
+  {
+   "unit": "proj_v",
+   "role": "layers.*.self_attn.v_proj",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "proj_k",
+   "role": "layers.*.self_attn.k_proj",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm.l2_clip",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):float32",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_o",
+   "role": "layers.*.self_attn.o_proj",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):float32",
+   "calls": {
+    "fwd_nograd": 3,
+    "fwd_grad": 0,
+    "recompute": 3,
+    "bwd": 3
+   }
+  },
+  {
+   "unit": "proj_lora_q",
+   "role": "layers.*.self_attn.q_proj.linear",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_lora_o",
+   "role": "layers.*.self_attn.o_proj.linear",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "dyn_kv_conv",
+   "role": "layers.*.self_attn.v_proj.sconv",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "dyn_kv_conv",
+   "role": "layers.*.self_attn.k_proj.sconv",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 5, 2304):float32",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 5, 2304):float32",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_mlp_convolution",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_attention_convolution",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.attention_input",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 1, 2304):bfloat16|1:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "moe_router",
+   "role": "layers.*.mlp",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm.log_scale",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "final_input.norm",
+   "lk": "",
+   "sig": "0:(1, 8192, 5, 2304):float32",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 4, 2304):float32",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "moe_sort_permute",
+   "role": "layers.*.mlp",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "o_gate_proj",
+   "role": "layers.*.self_attn.o_proj.gate_proj",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_lora_v",
+   "role": "layers.*.self_attn.v_proj.linear",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "proj_lora_k",
+   "role": "layers.*.self_attn.k_proj.linear",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "attn_residual",
+   "role": "layers.*.mlp_input",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 1, 2304):bfloat16|1:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "proj_rel",
+   "role": "layers.*.self_attn.relative_position_bias",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|1:(8192, 8192):int64|2:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.self_attn.k_proj.sconv",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.self_attn.v_proj.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.self_attn.v_proj.sconv",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 1024):bfloat16|1:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "sink_proj",
+   "role": "layers.*.self_attn.sink_proj",
+   "lk": "SlidingLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 30,
+    "fwd_grad": 0,
+    "recompute": 30,
+    "bwd": 30
+   }
+  },
+  {
+   "unit": "moe_router",
+   "role": "layers.*.mlp",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_lora_rel",
+   "role": "layers.*.self_attn.relative_position_bias.linear",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.k_proj.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.post_attention_layernorm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.input_layernorm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 9,
+    "fwd_grad": 0,
+    "recompute": 9,
+    "bwd": 9
+   }
+  },
+  {
+   "unit": "proj_lora_v",
+   "role": "layers.*.self_attn.v_proj.linear",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_lora_k",
+   "role": "layers.*.self_attn.k_proj.linear",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm.l2_clip",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):float32",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.attention_input.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):float32",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.mlp_input.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2, 2304):float32",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "proj_lora_q",
+   "role": "layers.*.self_attn.q_proj.linear",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_lora_o",
+   "role": "layers.*.self_attn.o_proj.linear",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 3072):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.self_attn.v_proj.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.k_proj.norm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_lora_rel",
+   "role": "layers.*.self_attn.relative_position_bias.linear",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_mlp_convolution",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "short_conv",
+   "role": "layers.*.post_attention_convolution",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16|cache:None|conv_mask:None|output_attentions:None|output_hidden_states:None|position_ids:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.k_input_layernorm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.q_input_layernorm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.v_input_layernorm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.post_attention_layernorm",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.q_proj.norm.log_scale",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 24, 128):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "moe_sort_permute",
+   "role": "layers.*.mlp",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16|1:(8192, 8):int64|2:(8192, 8):float32|recv_counts:None",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "o_gate_proj",
+   "role": "layers.*.self_attn.o_proj.gate_proj",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm.l2_clip",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):float32",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "moe_router",
+   "role": "layers.*.mlp",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "sink_proj",
+   "role": "layers.*.self_attn.sink_proj",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 10,
+    "fwd_grad": 0,
+    "recompute": 10,
+    "bwd": 10
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm.log_scale",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "proj_lora_v",
+   "role": "layers.*.self_attn.v_proj.linear",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "proj_lora_k",
+   "role": "layers.*.self_attn.k_proj.linear",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_unweighted",
+   "role": "layers.*.self_attn.v_proj.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "proj_lora_rel",
+   "role": "layers.*.self_attn.relative_position_bias.linear",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.k_proj.norm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 8, 128):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.v_input_layernorm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.q_input_layernorm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.post_attention_layernorm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.k_input_layernorm",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "sink_proj",
+   "role": "layers.*.self_attn.sink_proj",
+   "lk": "FullLoopDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 6,
+    "fwd_grad": 0,
+    "recompute": 6,
+    "bwd": 6
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm.l2_clip",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):float32",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "l2clip_logscale",
+   "role": "layers.*.self_attn.relative_position_bias.norm.log_scale",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 24, 16):bfloat16|1:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "norm",
+   "lk": "",
+   "sig": "0:(1, 8192, 2304):float32",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "sink_proj",
+   "role": "layers.*.self_attn.sink_proj",
+   "lk": "FullDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 2,
+    "fwd_grad": 0,
+    "recompute": 2,
+    "bwd": 2
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "layers.*.input_layernorm",
+   "lk": "SlidingDecoderLayer",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 1,
+    "fwd_grad": 0,
+    "recompute": 1,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "embed",
+   "role": "embed_tokens",
+   "lk": "",
+   "sig": "0:(1, 8192):int64",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  },
+  {
+   "unit": "rmsnorm_weighted",
+   "role": "embed_tokens.embed_norm",
+   "lk": "",
+   "sig": "0:(1, 8192, 2304):bfloat16",
+   "calls": {
+    "fwd_nograd": 0,
+    "fwd_grad": 1,
+    "recompute": 0,
+    "bwd": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inkbench"
+version = "0.1.0"
+description = "Inkling-2-Mini units as KernelBench-style problems against Halo's production implementation"
+requires-python = ">=3.12"
+# torch, triton, transformers and halo come from the Halo image; modal from the local client.
+
+[tool.setuptools]
+packages = ["inkbench", "inkbench.solutions"]
+
+[tool.setuptools.package-data]
+inkbench = ["shape_template.json"]

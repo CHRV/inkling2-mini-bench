@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+results/
+*.patch
+*.ncu-rep
+*.nsys-rep
+.venv/
